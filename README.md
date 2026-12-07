@@ -79,6 +79,18 @@ Built-in buttons keep a `labelKey`, so they are translated every time you switch
 built-in button, the text you typed is saved as is and no longer follows the language — that is the point
 where the button becomes yours.
 
+## Updating
+
+A copy installed from npm updates in place:
+
+```shell
+dsh plugin --profile web update dsh-plugin-quick-launch
+```
+
+The Plugins page offers the same update when a newer version is published, and checks it against the
+`engines.dsh` range before installing. A local-directory install (`Plugins → Add plugin`) has no update
+channel: edit the checkout and restart DSH.
+
 ## Configuration
 
 | Key | Default | Meaning |
