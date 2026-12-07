@@ -15,6 +15,8 @@
 
 - The `test` script names its four files explicitly: `node --test` treats a bare directory as a module
   path, so `npm test` failed on CI.
+- Route tests no longer assume Windows: the service item and the save payload follow the running
+  platform, so the suite passes on Linux CI as well.
 
 ## [0.2.0] — 2026-12-08
 

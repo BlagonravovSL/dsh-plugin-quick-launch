@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const dir = mkdtempSync(join(tmpdir(), 'quick-launch-routes-'));
+const IS_WIN = process.platform === 'win32';
 const itemsFile = join(dir, 'items.json');
 writeFileSync(
   itemsFile,
@@ -95,7 +96,7 @@ test('an admitted request reaches the item list', async () => {
   assert.equal(payload.file, itemsFile);
   assert.equal(typeof payload.platform, 'string');
   assert.deepEqual(payload.capabilities, { services: process.platform === 'win32', grant: process.platform === 'win32' });
-  assert.deepEqual(payload.items.map((item) => item.id), ['harmless', 'spooler']);
+  assert.deepEqual(payload.items.map((item) => item.id), IS_WIN ? ['harmless', 'spooler'] : ['harmless']);
   assert.ok(Array.isArray(payload.preset) && payload.preset.length > 0, 'the platform preset is sent for restore');
   assert.equal(payload.preset[0].builtin, true);
 });
@@ -152,13 +153,12 @@ test('the config schema is optional when schemastery is unavailable', () => {
 
 test('a valid save rewrites the file in the given order and keeps a backup', async () => {
   const handler = harness({ requestRejection: () => 0 });
-  const payload = {
-    items: [
-      { id: 'spooler', kind: 'service', service: 'Spooler', label: 'Spooler' },
-      { id: 'harmless', label: 'Harmless', command: `"${process.execPath}" -e ""` },
-      { id: 'explorer', builtin: true, labelKey: 'item.explorer', command: 'explorer.exe' },
-    ],
-  };
+  const items = [
+    ...(IS_WIN ? [{ id: 'spooler', kind: 'service', service: 'Spooler', label: 'Spooler' }] : []),
+    { id: 'harmless', label: 'Harmless', command: `"${process.execPath}" -e ""` },
+    { id: 'explorer', builtin: true, labelKey: 'item.explorer', command: 'explorer.exe' },
+  ];
+  const payload = { items };
   const response = await request(handler, {
     method: 'PUT',
     url: '/quick-launch/items',
@@ -167,9 +167,13 @@ test('a valid save rewrites the file in the given order and keeps a backup', asy
   });
   assert.equal(response.statusCode, 200);
   const saved = JSON.parse(readFileSync(itemsFile, 'utf8'));
-  assert.deepEqual(saved.items.map((item) => item.id), ['spooler', 'harmless', 'explorer']);
-  assert.equal(saved.items[2].builtin, true, 'the built-in marker is persisted');
-  assert.equal(saved.items[2].labelKey, 'item.explorer', 'a translated label stays a key');
+  assert.deepEqual(
+    saved.items.map((item) => item.id),
+    IS_WIN ? ['spooler', 'harmless', 'explorer'] : ['harmless', 'explorer'],
+  );
+  const explorer = saved.items.find((item) => item.id === 'explorer');
+  assert.equal(explorer.builtin, true, 'the built-in marker is persisted');
+  assert.equal(explorer.labelKey, 'item.explorer', 'a translated label stays a key');
   assert.ok(existsSync(`${itemsFile}.bak`), 'a backup of the previous file is kept');
 });
 
