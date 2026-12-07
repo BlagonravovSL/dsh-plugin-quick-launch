@@ -1,0 +1,8 @@
+node_modules/
+*.log
+quick-launch.log*
+*.bak
+*.tmp
+*.migrated
+.DS_Store
+Thumbs.db

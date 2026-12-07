@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Quick launch">
+  <defs>
+    <linearGradient id="ql-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b6cb0"/>
+      <stop offset="1" stop-color="#1a365d"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#ql-bg)"/>
+  <path d="M36.5 12 20.5 35h9.2l-2.4 17L43.6 28h-9.1l2-16Z" fill="#ffd76a" stroke="#7a5b00" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

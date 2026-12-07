@@ -1,0 +1,10 @@
+# Quick launch bundle: one host row that serves /quick-launch/* and renders the
+# sidebar page in the Client module. The config block carries the row defaults;
+# an empty itemsFile means $DSH_HOME/quick-launch/items.json.
+- insert:
+    - id: quick-launch
+      name: 'dsh-plugin-quick-launch'
+      config:
+        itemsFile: ''
+        confirmDestructive: true
+        refreshSeconds: 0

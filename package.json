@@ -1,0 +1,65 @@
+{
+  "name": "dsh-plugin-quick-launch",
+  "version": "0.2.0",
+  "description": "Quick launch buttons for the DeepSeek Harness Web UI: a sidebar page whose buttons start local programs from an editable JSON file, with built-in buttons for Windows, macOS and Linux.",
+  "license": "MIT",
+  "author": "BlagonravovSL",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlagonravovSL/dsh-plugin-quick-launch.git"
+  },
+  "homepage": "https://github.com/BlagonravovSL/dsh-plugin-quick-launch#readme",
+  "bugs": {
+    "url": "https://github.com/BlagonravovSL/dsh-plugin-quick-launch/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "quick-launch",
+    "launcher",
+    "sidebar",
+    "cordis"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "scripts",
+    "docs",
+    "README.md",
+    "README.ru.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0 <1.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "test:files": "node test/parse.test.mjs && node test/items.test.mjs && node test/routes.test.mjs && node test/client.test.mjs",
+    "check": "node --check index.js && node --check client.js"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

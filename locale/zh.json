@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "快速启动",
+    "description": "侧边栏中的按钮页面，一键启动本地程序。内置 Windows、macOS 与 Linux 按钮，并可在此页面添加、重命名和拖动排序自己的按钮。",
+    "detail": "docs/DETAIL.md"
+  }
+}

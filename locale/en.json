@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Quick launch",
+    "description": "A sidebar page of buttons that start local programs in one click. Ships with buttons for Windows, macOS and Linux; add, rename and reorder your own without leaving the page.",
+    "detail": "docs/DETAIL.md"
+  }
+}
