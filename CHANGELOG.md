@@ -11,6 +11,11 @@
 
 - `.github/workflows/publish.yml` runs the test suite before publishing.
 
+### Fixed
+
+- The `test` script names its four files explicitly: `node --test` treats a bare directory as a module
+  path, so `npm test` failed on CI.
+
 ## [0.2.0] — 2026-12-08
 
 ### Added
