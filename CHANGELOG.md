@@ -1,6 +1,17 @@
 # Changelog
 
-## [0.2.0] — unreleased
+## [0.2.1] — 2026-12-08
+
+### Added
+
+- Trusted publishing: pushing a `v*` tag publishes the package from GitHub Actions through OIDC — no
+  token and no one-time code — and npm attaches a provenance attestation automatically.
+
+### Changed
+
+- `.github/workflows/publish.yml` runs the test suite before publishing.
+
+## [0.2.0] — 2026-12-08
 
 ### Added
 
