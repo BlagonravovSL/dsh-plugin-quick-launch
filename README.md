@@ -14,10 +14,19 @@ service rights once through UAC.
 ## Install
 
 ```shell
+dsh plugin --profile web add dsh-plugin-quick-launch
+```
+
+Restart `dsh web`, open **Plugins**, enable **Quick launch**, and reload the page.
+
+### From a checkout (development)
+
+```shell
 dsh plugin --profile web add github:BlagonravovSL/dsh-plugin-quick-launch
 ```
 
-Or install the checked-out directory from **Plugins → Add plugin**.
+Or add the local directory from **Plugins → Add plugin**. Such a copy has **no update channel** — it
+is for working on the plugin itself.
 
 ## Buttons
 
@@ -79,17 +88,20 @@ Built-in buttons keep a `labelKey`, so they are translated every time you switch
 built-in button, the text you typed is saved as is and no longer follows the language — that is the point
 where the button becomes yours.
 
-## Updating
+## Updates
 
-A copy installed from npm updates in place:
+Updates arrive through npm, not through GitHub. Once the package is installed from the registry, DSH
+and the community catalogs compare the installed version with it and offer an update, checking
+`engines.dsh` first:
 
 ```shell
 dsh plugin --profile web update dsh-plugin-quick-launch
 ```
 
-The Plugins page offers the same update when a newer version is published, and checks it against the
-`engines.dsh` range before installing. A local-directory install (`Plugins → Add plugin`) has no update
-channel: edit the checkout and restart DSH.
+The same button appears on the **Plugins** page when a newer version is published.
+
+A copy installed from a git branch or a local directory cannot be updated in place — reinstall it.
+To follow releases without npm, watch the repository's **Releases**: every version is tagged.
 
 ## Configuration
 
