@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2] — 2026-12-08
+
+### Security
+
+- The elevated service helpers no longer mention a real service name in their comments; the example is
+  generic. The previous text carried a host-specific service name into the public repository.
+
 ## [0.2.1] — 2026-12-08
 
 ### Added

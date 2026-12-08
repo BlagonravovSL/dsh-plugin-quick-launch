@@ -34,7 +34,7 @@ if (-not $isAdmin) {
     Write-Log ("grant-request-elevation services={0}" -f ($list -join ' | '))
     try {
         # One quoted argument string: an ArgumentList array is joined without quoting,
-        # which truncated the 1C service name to "1C:Enterprise".
+        # which cut a service name at its first space.
         $argumentString = '-NoProfile -ExecutionPolicy Bypass -File "{0}" -Log "{1}" -Elevated -Services "{2}"' -f $PSCommandPath, $Log, ($list -join ';')
         Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $argumentString | Out-Null
         Write-Log 'grant-elevation-started'

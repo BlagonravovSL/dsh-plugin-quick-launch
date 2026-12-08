@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-quick-launch",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Quick launch buttons for the DeepSeek Harness Web UI: a sidebar page whose buttons start local programs from an editable JSON file, with built-in buttons for Windows, macOS and Linux.",
   "license": "MIT",
   "author": "BlagonravovSL",

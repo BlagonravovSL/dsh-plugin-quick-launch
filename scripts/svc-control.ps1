@@ -23,7 +23,7 @@ if (-not $isAdmin) {
     Write-Log ("request-elevation {0} '{1}' user={2}" -f $Action, $Service, $identity.Name)
     try {
         # One quoted argument string: an ArgumentList array is joined without quoting,
-        # which truncated names like "1C:Enterprise 8.3 Server Agent (x86-64)".
+        # which truncated service names that contain spaces and parentheses.
         $argumentString = '-NoProfile -ExecutionPolicy Bypass -File "{0}" -Action {1} -Service "{2}" -Log "{3}" -Elevated' -f $PSCommandPath, $Action, $Service, $Log
         Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $argumentString | Out-Null
         Write-Log ("elevation-started {0} '{1}'" -f $Action, $Service)
